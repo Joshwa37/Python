@@ -1,0 +1,40 @@
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        count=0
+        i=0
+        while(i<len(hamsters)):
+            if(i==0 and hamsters[i]=='H'):
+                if(i+1<len(hamsters)):
+                    if(hamsters[i+1]=='.'):
+                        count+=1
+                        if(i+2<len(hamsters) and hamsters[i+2]=='H'):
+                            i=i+2
+                    else:
+                        return -1
+                else:
+                    return -1
+            elif(i==len(hamsters)-1 and hamsters[i]=='H'):
+                if(hamsters[i-1]=='.'):
+                    count+=1
+                else:
+                    return -1
+            else:
+                if(hamsters[i]=='H'):
+                    if(i+1<len(hamsters) and hamsters[i+1]=='.'):
+                        count+=1
+                        if(i+2<len(hamsters) and hamsters[i+2]=='H'):
+                            i=i+2
+                            
+                    else:
+                        if(hamsters[i-1]=='.'):
+                            count+=1
+                        else:
+                            return -1
+            i+=1
+        return count
+
+            
+            
+                
+
+        
