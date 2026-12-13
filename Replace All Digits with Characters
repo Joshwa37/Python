@@ -1,0 +1,15 @@
+class Solution:
+    def replaceDigits(self, s: str) -> str:
+        out=''
+        for i in range(0,len(s)):
+            if(ord(s[i])>=97 and ord(s[i])<=122):
+                out+=s[i]
+                pass
+            else:
+                val=ord(s[i-1])
+                val+=int(s[i])
+                out+=chr(val)
+        return out
+
+
+        
